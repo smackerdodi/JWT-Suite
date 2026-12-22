@@ -1,8 +1,7 @@
 # JWT suite — Open Suite extension
 
 Similar to [PortSwigger's JWT Editor](https://github.com/portswigger/jwt-editor)
-for Burp Suite, written against the [Open Suite] (https://github.com/barmaja/opensuite)
-extension contract.
+for Burp Suite, written against the [Open Suite] 
 
 It adds two things to the suite:
 
