@@ -56,9 +56,30 @@ Linux/macOS/Git Bash:
 Both produce `jwt-suite.jar`. (Or set `OSROOT` first and run the script
 without the argument.)
 
+### Pointing the script at an AppImage
+
+On Linux the download is one AppImage, and the folder it unpacks to is a
+complete Open Suite: `app/` holds the suite's jar and `runtime/bin` holds the
+JDK. Unpack it and pass that folder:
+
+```sh
+chmod +x opensuite-linux-x64.appimage
+./opensuite-linux-x64.appimage --appimage-extract
+ls squashfs-root/usr/lib/app/opensuite.jar squashfs-root/usr/lib/runtime/bin/javac
+./build.sh squashfs-root/usr/lib
+```
+
+The folder that holds both `app/` and `runtime/` is the one the script wants;
+inside the AppImage that is `squashfs-root/usr/lib`.
+
 ## Installing
 
-Load `jwt-suite.jar` through Settings > Extensions (the jar declares
+Load `jwt-suite.jar` under **Extensions > Installed > Add** (the jar declares
 `jwtsuite.JwtSuite` under `META-INF/services/opensuite.core.ToolModule`,
 which the suite's loader picks up).
 
+## Licence
+
+MIT. See [LICENSE](LICENSE). The repository ships no third-party source: the
+tab and the attacks are this project's own code, written against Open Suite's
+extension API and the JOSE/JWT RFCs.
